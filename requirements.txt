@@ -1,0 +1,7 @@
+# Build tools
+pyinstaller>=6.0
+
+# HTTP downloads (for FFmpeg auto-download)
+requests>=2.31
+
+# No other dependencies needed — tkinter is built-in to Python

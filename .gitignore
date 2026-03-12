@@ -1,0 +1,30 @@
+# Virtual environment
+.venv/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# App runtime data (FFmpeg cache, logs)
+ffmpeg/
+
+# MXF video files (too large for git)
+*.MXF
+*.mxf
+
+# Output files
+*.mp3
