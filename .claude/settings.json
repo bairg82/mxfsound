@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip show pyinstaller)",
+      "Bash(pip install pyinstaller)",
+      "Bash(python -m PyInstaller --onefile --windowed --name \"MXF Sound Extractor\" src/main.py)",
+      "Bash(git add src/main.py src/ffmpeg_manager.py src/converter.py src/ui.py test_core.py)",
+      "Bash(git push)"
+    ]
+  }
+}
