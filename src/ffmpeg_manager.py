@@ -1,4 +1,5 @@
 import os
+import sys
 import zipfile
 import urllib.request
 from typing import Callable, Optional
@@ -16,16 +17,32 @@ class FFmpegManager:
         self.ffmpeg_dir = os.path.join(self.app_dir, 'ffmpeg')
         self.ffmpeg_exe = os.path.join(self.ffmpeg_dir, 'ffmpeg.exe')
 
+    def _get_bundled_ffmpeg(self) -> Optional[str]:
+        """Returns the path to bundled ffmpeg.exe if running from a PyInstaller bundle."""
+        if hasattr(sys, '_MEIPASS'):
+            bundled = os.path.join(sys._MEIPASS, 'ffmpeg.exe')
+            if os.path.exists(bundled):
+                return bundled
+        return None
+
     def is_installed(self) -> bool:
-        """Returns True if the ffmpeg.exe exists in the target directory."""
-        return os.path.exists(self.ffmpeg_exe)
+        """Returns True if ffmpeg.exe is available (bundled or downloaded)."""
+        return self._get_bundled_ffmpeg() is not None or os.path.exists(self.ffmpeg_exe)
 
     def download_and_extract(self, progress_callback: Optional[Callable[[float], None]] = None) -> str:
         """
         Downloads the FFmpeg zip, extracts the ffmpeg.exe, and cleans up.
+        If FFmpeg is bundled inside the PyInstaller package, returns immediately.
         Calls the progress_callback with a float between 0.0 and 1.0.
         Returns the path to the installed ffmpeg.exe.
         """
+        # Check for bundled FFmpeg first (no download needed)
+        bundled = self._get_bundled_ffmpeg()
+        if bundled:
+            if progress_callback:
+                progress_callback(1.0)
+            return bundled
+
         if self.is_installed():
             if progress_callback:
                 progress_callback(1.0)

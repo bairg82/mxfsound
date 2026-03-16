@@ -55,3 +55,20 @@ ls dist/
 
 The single `.exe` file is all that needs to be shared with users.
 No installation, no dependencies, no configuration required.
+
+---
+
+## Bundled FFmpeg Build (for restricted environments)
+
+If the target machine blocks FFmpeg downloads (e.g. corporate firewall/policy),
+use the bundled build which includes FFmpeg inside the `.exe`:
+
+// turbo
+1. Run the bundled build script:
+```powershell
+python build_bundled.py
+```
+
+2. The output will be `dist/MXF Sound Extractor (Bundled).exe` (~150+ MB due to included FFmpeg).
+
+**Note:** This version is larger but works without any internet access on the user's machine.
